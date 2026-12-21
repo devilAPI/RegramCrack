@@ -27,7 +27,7 @@ Each release contains:
 Build requirements:
 
 - macOS with Xcode, or Linux with `clang`, `ld64.lld`, and an iPhoneOS SDK
-- `ldid` (or `codesign` on macOS)
+- `ldid` (Procursus build recommended; or `codesign` on macOS)
 
 ```sh
 ./build.sh

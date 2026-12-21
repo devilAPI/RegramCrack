@@ -71,7 +71,7 @@ case "$SIGNER_KIND" in
     "$SIGNER" --force --sign - --timestamp=none "$OUTPUT"
     ;;
   ldid)
-    "$SIGNER" -S -Cadhoc "$OUTPUT"
+    "$SIGNER" -S -Cadhoc -Hsha256 "$OUTPUT"
     ;;
 esac
 
