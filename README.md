@@ -2,7 +2,9 @@
 
 [![Build](https://github.com/devilAPI/RegramCrack/actions/workflows/build.yml/badge.svg)](https://github.com/devilAPI/RegramCrack/actions/workflows/build.yml)
 
-Source and CI build pipeline for `RegramCrack.dylib`, a tweak for **Regram 7.4.1** running inside Instagram 458.0.0.
+Source and CI build pipeline for `RegramCrack.dylib`, a **multiversion** tweak for **Regram 7.4.1** running inside Instagram 458.0.0.
+
+RegramCrack is multiversion. The current build validates and targets Regram 7.4.1 / Instagram 458.0.0.
 
 - **Target:** Regram 7.4.1 / Instagram 458.0.0 (`com.burbn.instagram`), arm64
 - **Minimum iOS:** 16.3
