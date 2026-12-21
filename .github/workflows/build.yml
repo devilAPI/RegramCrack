@@ -1,0 +1,91 @@
+name: Build
+
+on:
+  push:
+    branches:
+      - main
+    tags:
+      - "v*"
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    name: Build dylib
+    runs-on: macos-15
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+
+      - name: Install ldid
+        run: brew install ldid
+
+      - name: Build RegramCrack.dylib
+        run: ./build.sh build/RegramCrack.dylib
+
+      - name: Inspect artifact
+        run: |
+          file build/RegramCrack.dylib
+          otool -D build/RegramCrack.dylib
+          otool -L build/RegramCrack.dylib
+
+      - name: Upload dylib
+        uses: actions/upload-artifact@v4
+        with:
+          name: RegramCrack-dylib
+          path: build/RegramCrack.dylib
+          if-no-files-found: error
+
+  package:
+    name: Package debs
+    needs: build
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+
+      - name: Download dylib
+        uses: actions/download-artifact@v4
+        with:
+          name: RegramCrack-dylib
+          path: build
+
+      - name: Determine version
+        id: version
+        run: |
+          if [[ "${GITHUB_REF_TYPE}" == "tag" && "${GITHUB_REF_NAME}" == v* ]]; then
+            echo "value=${GITHUB_REF_NAME#v}" >> "$GITHUB_OUTPUT"
+          else
+            echo "value=1.0.0~git${GITHUB_SHA::7}" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Build .deb packages
+        run: |
+          chmod +x build.sh scripts/package-deb.sh
+          ./scripts/package-deb.sh build/RegramCrack.dylib dist "${{ steps.version.outputs.value }}"
+
+      - name: Generate checksums
+        run: |
+          cd dist
+          sha256sum *.deb *.dylib > SHA256SUMS
+
+      - name: Upload packaged artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: RegramCrack-${{ github.sha }}
+          path: dist/*
+          if-no-files-found: error
+
+      - name: Publish release
+        if: startsWith(github.ref, 'refs/tags/v')
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if gh release view "$GITHUB_REF_NAME" >/dev/null 2>&1; then
+            gh release upload "$GITHUB_REF_NAME" dist/* --clobber
+          else
+            gh release create "$GITHUB_REF_NAME" dist/* --title "RegramCrack $GITHUB_REF_NAME" --generate-notes
+          fi
