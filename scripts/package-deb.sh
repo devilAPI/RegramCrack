@@ -41,7 +41,7 @@ Author: devilAPI
 Section: Tweaks
 Priority: optional
 Installed-Size: $SIZE
-Description: RegramCrack tweak for Regram 7.4.1 (Instagram 458.0.0)
+Description: Multiversion RegramCrack tweak for Regram (Instagram)
 EOF
   chmod 0644 "$WORK/DEBIAN/control"
 

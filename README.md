@@ -4,14 +4,14 @@
 
 Source and CI build pipeline for `RegramCrack.dylib`, a **multiversion** tweak for **Regram 7.4.1** running inside Instagram 458.0.0.
 
-RegramCrack is multiversion. The current build validates and targets Regram 7.4.1 / Instagram 458.0.0.
+RegramCrack is multiversion. The current build targets Regram 7.4.1 / Instagram 458.0.0 and does not gate activation on a specific app or tweak version.
 
 - **Target:** Regram 7.4.1 / Instagram 458.0.0 (`com.burbn.instagram`), arm64
 - **Minimum iOS:** 16.3
 - **Output:** `RegramCrack.dylib`, plus rootful and rootless `.deb` packages
 - **Install name:** `@executable_path/RegramCrack.dylib`
 
-At load, the tweak checks that the supported Regram image is present before attaching hooks. Unsupported builds are left untouched.
+At load, the tweak always attempts activation and attaches runtime hooks for whichever Regram classes and methods are present. There is no version or method signature check; missing hooks are skipped and retried. No fixed offsets or code-byte checks are tied to a single build, so compatible Regram releases remain supported.
 
 ## Download
 
