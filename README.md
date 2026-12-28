@@ -2,16 +2,16 @@
 
 [![Build](https://github.com/devilAPI/RegramCrack/actions/workflows/build.yml/badge.svg)](https://github.com/devilAPI/RegramCrack/actions/workflows/build.yml)
 
-Source and CI build pipeline for `RegramCrack.dylib`, a **multiversion** tweak for **Regram 7.4.1** running inside Instagram 458.0.0.
+Source and CI build pipeline for `RegramCrack.dylib`, a **multiversion** tweak for **Regram** running inside Instagram.
 
-RegramCrack is multiversion. The current build targets Regram 7.4.1 / Instagram 458.0.0 and does not gate activation on a specific app or tweak version.
+RegramCrack works with all Regram and Instagram versions. It does not gate activation on a specific app or tweak version.
 
-- **Target:** Regram 7.4.1 / Instagram 458.0.0 (`com.burbn.instagram`), arm64
+- **Target:** Regram (`com.burbn.instagram`), arm64
 - **Minimum iOS:** 16.3
 - **Output:** `RegramCrack.dylib`, plus rootful and rootless `.deb` packages
 - **Install name:** `@executable_path/RegramCrack.dylib`
 
-At load, the tweak always attempts activation and attaches runtime hooks for whichever Regram classes and methods are present. There is no version or method signature check; missing hooks are skipped and retried. No fixed offsets or code-byte checks are tied to a single build, so compatible Regram releases remain supported.
+At load, the tweak always attempts activation and attaches runtime hooks for whichever Regram classes and methods are present. There is no version or method signature check; missing hooks are skipped and retried. No fixed offsets or code-byte checks are tied to a single build, so all Regram versions remain supported.
 
 ## Download
 
@@ -60,7 +60,7 @@ Build the `.deb` packages on Debian/Ubuntu with:
 
 Use an IPA signing tool that supports dylib injection, such as Feather/ESign on-device or Sideloadly on desktop.
 
-1. Import your Regram 7.4.1 IPA into the tool.
+1. Import your Instagram IPA with Regram into the tool.
 2. Choose **Inject Dylib** / **Tweak Injection**.
 3. Select `RegramCrack.dylib`. If your tool asks for a tweak package instead, use the matching `.deb`.
 4. Remove any older RegramCrack entry from the injection list.
@@ -70,7 +70,7 @@ The app bundle is `Payload/Instagram.app`, so the injected dylib should end up a
 
 ## Use with LiveContainer
 
-1. Open LiveContainer, tap **+**, and import the Regram 7.4.1 IPA.
+1. Open LiveContainer, tap **+**, and import your Instagram IPA with Regram.
 2. Open the app's menu and choose the tweak/dylib injection option.
 3. Import `RegramCrack.dylib`. Delete any older RegramCrack copies first so only one copy is loaded.
 4. Launch the app from LiveContainer. Force-quit LiveContainer and reopen it if you added the dylib while the app was running.
